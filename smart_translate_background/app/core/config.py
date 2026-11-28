@@ -6,6 +6,7 @@ from smart_translate_background.app.core.types import SupportedLang
 
 load_dotenv(find_dotenv(), override=True)
 
+
 class config(BaseSettings):
 
     # app config
@@ -14,8 +15,12 @@ class config(BaseSettings):
     DEBUG: bool = Field(default=False, alias="DEBUG")
 
     # google stranslate configs
-    SOURCE_LANGUAGE_CODE: SupportedLang = Field(default="en", alias="SOURCE_LANGUAGE_CODE")
-    TARGET_LANGUAGE_CODE: SupportedLang = Field(default="vi", alias="TARGET_LANGUAGE_CODE")
+    SOURCE_LANGUAGE_CODE: SupportedLang = Field(
+        default="en", alias="SOURCE_LANGUAGE_CODE"
+    )
+    TARGET_LANGUAGE_CODE: SupportedLang = Field(
+        default="vi", alias="TARGET_LANGUAGE_CODE"
+    )
 
     model_config = SettingsConfigDict(populate_by_name=True)
 

@@ -2,7 +2,7 @@ from collections.abc import Iterable
 
 from smart_translate_background.app.core.types import WordType
 from smart_translate_background.app.services.translate.translate import Translator
-
+from smart_translate_background.app.utils.clean_text import clean_text
 
 class Dictionary:
 
@@ -13,20 +13,9 @@ class Dictionary:
         if not isinstance(word, (str, Iterable)):
             raise ValueError(f"Unknown word type: {type(word)}")
 
-        if isinstance(word, str):
-            if clean_word := word.strip():
-                self.word = clean_word
-                return
-
-        elif isinstance(word, Iterable):
-
-            clean_words: list[str] = [
-                w.strip() for w in word if (isinstance(w, str) and w.strip())
-            ]
-
-            if clean_words:
-                self.word = clean_words
-                return
+        if clean_word := clean_text(word):
+            self.word = clean_word
+            return
 
         raise ValueError("Word cannot be empty")
 
@@ -36,4 +25,3 @@ class Dictionary:
 
     def translate(self) -> str | list[str] | None:
         return Translator(self.word)
-
