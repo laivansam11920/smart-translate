@@ -37,5 +37,4 @@ class MemoryTranslator(BaseTranslator):
 
 class Translator:
     def __new__(cls, word: str) -> str:
-        translator: BaseTranslator = MemoryTranslator(word)
-        return translator.translate()
+        return MemoryTranslator(word).translate()
