@@ -1,12 +1,12 @@
 from collections.abc import Iterable
 
-from smart_translate_background.app.core.typing import WordType
-from smart_translate_background.app.extensions.google_translate import translator
+from smart_translate_background.app.core.types import WordType
+from smart_translate_background.app.services.translate.translate import Translator
 
 
 class Dictionary:
 
-    word: WordType
+    word: str | list[str]
 
     def __init__(self, word: WordType) -> None:
 
@@ -34,11 +34,6 @@ class Dictionary:
 
     def get_word_info(self, word: WordType) -> dict[str, str]: ...
 
-    def translate(self) -> str | list[str]:
+    def translate(self) -> str | list[str] | None:
+        return Translator(self.word)
 
-        if isinstance(self.word, str):
-            return translator.translate(self.word)
-        return translator.translate_batch(self.word)
-
-_abc = Dictionary("you can call me Sam")
-print(_abc.translate())
