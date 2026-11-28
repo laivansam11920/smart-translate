@@ -1,11 +1,10 @@
 from pydantic import Field
 from pydantic_settings import BaseSettings, SettingsConfigDict
 from dotenv import load_dotenv, find_dotenv
-from typing import Literal
+
+from smart_translate_background.app.core.types import SupportedLang
 
 load_dotenv(find_dotenv(), override=True)
-
-SupportedLang = Literal["en", "vi", "ja", "ko"]
 
 class config(BaseSettings):
 
