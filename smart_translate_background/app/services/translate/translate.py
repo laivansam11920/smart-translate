@@ -11,33 +11,31 @@ __all__ = ["Translator"]
 
 class BaseTranslator(ABC):
 
-    word: str | list[str]
+    word: str
     translator: Any
 
     @abstractmethod
-    def __init__(self, word: str | list[str]) -> None:
+    def __init__(self, word: str) -> None:
         self.word = word
 
     @abstractmethod
-    def translate(self) -> str | list[str]: ...
+    def translate(self) -> str: ...
 
 
 class MemoryTranslator(BaseTranslator):
 
-    word: str | list[str]
+    word: str
     translator: MyMemoryTranslator
 
-    def __init__(self, word: str | list[str]) -> None:
+    def __init__(self, word: str) -> None:
         self.word = word
         self.translator = My_Memory_Translator
 
-    def translate(self) -> str | list[str]:
-        if isinstance(self.word, str):
-            return self.translator.translate(self.word)
-        return self.translator.translate_batch(self.word)
+    def translate(self) -> str:
+        return self.translator.translate(self.word)  # type: ignore
 
 
 class Translator:
-    def __new__(cls, word: str | list[str]) -> str | list[str]:
+    def __new__(cls, word: str) -> str:
         translator: BaseTranslator = MemoryTranslator(word)
         return translator.translate()

@@ -1,1 +1,2 @@
-DICT_API_URL: str = "https://api.dictionaryapi.dev/api/v2/entries/en/{word}"
+def DICT_API_URL(word: str) -> str:
+    return f"https://api.dictionaryapi.dev/api/v2/entries/en/{word}"
